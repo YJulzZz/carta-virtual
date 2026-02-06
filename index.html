@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta Virtual 💌</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.carta{
+    background:white;
+    width:80%;
+    max-width:600px;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    animation: aparecer 0.8s ease;
+}
+
+#texto{
+    font-size:18px;
+    line-height:1.5;
+    animation: fade 0.6s ease;
+}
+
+button{
+    margin-top:25px;
+    padding:12px 30px;
+    border:none;
+    border-radius:25px;
+    background:#ff5e78;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:transform 0.2s, background 0.2s;
+}
+
+button:hover{
+    background:#ff2e55;
+    transform:scale(1.05);
+}
+
+@keyframes aparecer{
+    from{opacity:0; transform:scale(0.9);}
+    to{opacity:1; transform:scale(1);}
+}
+
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="carta">
+    <h2>💌 Carta Virtual</h2>
+    <p id="texto">Presiona el botón para comenzar ✨</p>
+    <button onclick="siguiente()">Siguiente 💖</button>
+</div>
+
+<script>
+let paso = 0;
+
+const mensajes = [
+    "💘 Carta al amor de mi vida 💘",
+    "💞 Llevamos exactamente 496 días siendo novios (cuando leas esto seguro serán más) y es de las cosas más felices que me han pasado en mi vida.",
+    "✨ Llegaste de la nada y curaste algo que nadie más pudo curar, por eso te amo y te hago cosas como esta 💕",
+    "💖 Te he amado siempre y siempre te amaré. Este tiempo a tu lado ha sido el más bonito de mi vida.",
+    "🌙 No ha sido perfecto, pero incluso en las diferencias, nunca dejé de amarte.",
+    "❤️ Esta carta no es para reprochar, sino para decirte por qué sigues siendo lo que más quiero.",
+    "💌 Te amo Sophie Nicole. En serio te amo.",
+    "✨ Espero que te haya gustado ✨\n\n— Julian"
+];
+
+function siguiente(){
+    if(paso < mensajes.length){
+        const texto = document.getElementById("texto");
+        texto.style.animation = "none";
+        texto.offsetHeight; // reinicia animación
+        texto.style.animation = "fade 0.6s ease";
+        texto.innerText = mensajes[paso];
+        paso++;
+    }
+}
+</script>
+
+</body>
+</html>
